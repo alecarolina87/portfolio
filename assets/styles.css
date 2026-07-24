@@ -383,10 +383,6 @@ p:last-child{ margin-bottom:0; }
 .skill__soon li{ color:var(--ink-3); }
 .skill__soon li::before{ background:none; border:1.5px solid var(--ink-3); opacity:.5; }
 
-.skill__note{
-  margin:20px 0 0; font-size:.87rem; font-style:italic; color:var(--ink-3);
-}
-
 /* ══════════ PROCESO ══════════ */
 .steps{ list-style:none; margin:0; padding:0; display:grid; gap:18px; counter-reset:s; }
 .step{
