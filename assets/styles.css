@@ -368,13 +368,24 @@ p:last-child{ margin-bottom:0; }
   width:7px; height:7px; border-radius:50%; background:var(--accent); opacity:.5;
 }
 
-.skill__learn{
+.skills__intro{
+  font-size:.94rem; color:var(--ink-3); margin:-24px 0 22px;
+}
+
+.skill__group{
   margin:22px 0 10px; font-family:var(--f-head); font-weight:600;
   font-size:.74rem; letter-spacing:.13em; text-transform:uppercase;
   color:var(--ink-3);
 }
+.skill__group:first-of-type{ margin-top:0; }
+
+.skill--soon{ background:transparent; border-style:dashed; }
 .skill__soon li{ color:var(--ink-3); }
 .skill__soon li::before{ background:none; border:1.5px solid var(--ink-3); opacity:.5; }
+
+.skill__note{
+  margin:20px 0 0; font-size:.87rem; font-style:italic; color:var(--ink-3);
+}
 
 /* ══════════ PROCESO ══════════ */
 .steps{ list-style:none; margin:0; padding:0; display:grid; gap:18px; counter-reset:s; }
@@ -488,7 +499,7 @@ p:last-child{ margin-bottom:0; }
   .card--wide .card__body{ padding:34px 34px 36px; }
   .card--wide p{ max-width:74ch; }
 
-  .skills{ grid-template-columns:repeat(2,minmax(0,1fr)); gap:26px; }
+  .skills{ grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr); gap:26px; align-items:start; }
   .steps{ grid-template-columns:repeat(4,minmax(0,1fr)); }
   .contact{ grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr); gap:44px; align-items:start; }
   .form{ padding:32px 30px; }
