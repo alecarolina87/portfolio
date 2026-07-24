@@ -3,7 +3,7 @@
 Landing personal de una página para presentar mi trabajo como desarrolladora web
 y postular a ofertas de empleo.
 
-🔗 **[alejandra-ramos-portfolio.vercel.app](https://alejandra-ramos-portfolio.vercel.app/)**
+🔗 **[alejandra-ramos.vercel.app](https://alejandra-ramos.vercel.app/)**
 
 ## Estructura
 

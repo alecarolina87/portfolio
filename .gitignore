@@ -9,3 +9,5 @@ desktop.ini
 
 # Configuración local de Claude Code
 .claude/
+
+.vercel
