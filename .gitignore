@@ -1,0 +1,11 @@
+# Deploy
+.vercel
+
+# Sistema / editor
+Thumbs.db
+desktop.ini
+.DS_Store
+*.log
+
+# Configuración local de Claude Code
+.claude/
