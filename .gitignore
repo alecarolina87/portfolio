@@ -11,3 +11,6 @@ desktop.ini
 .claude/
 
 .vercel
+
+# Originales sin comprimir (respaldo local, no van a la web)
+_originales/

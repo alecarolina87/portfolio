@@ -20,6 +20,12 @@ Secciones: hero, sobre mí, proyectos, habilidades, proceso y contacto.
 
 ## Decisiones
 
+- **Hero editorial**: tipografía a gran tamaño sobre gris cálido, composición
+  asimétrica y un solo acento violeta. Inspirado en portfolios como el de
+  Marcel Apitty y Brittany Chiang, donde el protagonista es el tipo, no la foto.
+- **Dos interacciones en el hero**: un foco radial que sigue al cursor (solo en
+  dispositivos con ratón) y el titular que se compone letra a letra al cargar.
+  Ambas se anulan con `prefers-reduced-motion`.
 - **Sitio estático**, sin dependencias ni proceso de compilación. Se abre
   `index.html` y funciona.
 - **Mobile-first**, con dos puntos de ruptura (600 px y 900 px). El menú pasa a

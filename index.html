@@ -65,31 +65,56 @@
 <main id="main">
 
 <!-- ══════════ HERO ══════════ -->
-<section class="hero">
-  <div class="wrap hero__grid">
-    <div class="hero__copy">
-      <div class="badges" data-reveal>
-        <span class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-5.3-7-11a7 7 0 1 1 14 0c0 5.7-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>Palma de Mallorca</span>
-        <span class="badge badge--live"><i aria-hidden="true"></i>Disponible para proyectos y empleo</span>
+<section class="hero" id="hero">
+  <div class="hero__glow" aria-hidden="true"></div>
+
+  <div class="wrap hero__in">
+
+    <div class="meta">
+      <span class="meta__live"><i aria-hidden="true"></i>Disponible para proyectos y empleo</span>
+      <span class="meta__sep" aria-hidden="true"></span>
+      <span>Palma de Mallorca, España</span>
+    </div>
+
+    <h1 class="title" aria-label="Desarrolladora web de principio a fin">
+      <span class="title__l" data-split>Desarrolladora</span>
+      <span class="title__l title__l--em" data-split>web</span>
+      <span class="title__tail" data-split>de principio a fin</span>
+    </h1>
+
+    <a class="scroller" href="#proyectos" aria-label="Ir a mis proyectos">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+    </a>
+
+    <div class="hero__foot">
+      <figure class="shot">
+        <img src="media/perfil/alejandra-ramos.jpg" width="560" height="700"
+             alt="Alejandra Ramos trabajando frente al ordenador en su escritorio"
+             fetchpriority="high">
+      </figure>
+
+      <div class="hero__text">
+        <div class="stat">
+          <b>5</b>
+          <span>proyectos<br>publicados</span>
+        </div>
+
+        <p class="hero__lead">
+          De la ingeniería industrial al desarrollo web. Creo sitios completos
+          para negocios locales — diseño, código, despliegue y dominio —
+          pensados para convertir visitas en clientes.
+        </p>
       </div>
 
-      <h1 data-reveal data-d="1">Hola, soy <em>Alejandra Ramos</em></h1>
-
-      <p class="hero__sub" data-reveal data-d="2">Desarrolladora web en Palma de Mallorca. Creo webs completas para negocios locales, del diseño al despliegue.</p>
-
-      <p class="hero__desc" data-reveal data-d="3">Ingeniera industrial de formación. Entrego proyectos de principio a fin, rápido y con un diseño limpio pensado para convertir visitantes en clientes.</p>
-
-      <div class="hero__cta" data-reveal data-d="4">
-        <a class="btn btn--accent" href="#proyectos">Ver mis proyectos</a>
-        <a class="btn btn--ghost" href="#contacto">Escríbeme</a>
+      <div class="hero__side">
+        <div class="hero__cta">
+          <a class="btn btn--accent" href="#proyectos">Ver mis proyectos</a>
+          <a class="btn btn--ghost" href="#contacto">Escríbeme</a>
+        </div>
+        <p class="signature" aria-hidden="true">Alejandra<br>Ramos</p>
       </div>
     </div>
 
-    <div class="hero__media" data-reveal data-d="2">
-      <div class="photo">
-        <img src="media/perfil/alejandra-ramos.jpg" width="700" height="811" alt="Retrato de Alejandra Ramos, desarrolladora web en Palma de Mallorca" fetchpriority="high">
-      </div>
-    </div>
   </div>
 </section>
 

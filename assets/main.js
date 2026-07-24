@@ -39,6 +39,47 @@
   onScroll();
   window.addEventListener("scroll", onScroll, { passive: true });
 
+  /* ── Hero: titular letra a letra ───────────── */
+  const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const title = document.querySelector(".title");
+
+  if (title && !calm) {
+    let i = 0;
+    title.querySelectorAll("[data-split]").forEach((line) => {
+      const frag = document.createDocumentFragment();
+      [...line.textContent].forEach((ch) => {
+        const s = document.createElement("span");
+        s.className = "ch";
+        s.textContent = ch;
+        s.style.setProperty("--i", i++);
+        frag.appendChild(s);
+      });
+      line.textContent = "";
+      line.appendChild(frag);
+    });
+    title.classList.add("is-split");
+  }
+
+  /* ── Hero: foco que sigue al cursor ────────── */
+  const hero = document.getElementById("hero");
+
+  if (hero && !calm && window.matchMedia("(hover: hover)").matches) {
+    let raf = null;
+
+    hero.addEventListener("pointermove", (e) => {
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        const r = hero.getBoundingClientRect();
+        hero.style.setProperty("--mx", `${e.clientX - r.left}px`);
+        hero.style.setProperty("--my", `${e.clientY - r.top}px`);
+        raf = null;
+      });
+    });
+
+    hero.addEventListener("pointerenter", () => hero.classList.add("is-lit"));
+    hero.addEventListener("pointerleave", () => hero.classList.remove("is-lit"));
+  }
+
   /* ── Reveal al entrar en viewport ──────────── */
   const targets = document.querySelectorAll("[data-reveal]");
 
