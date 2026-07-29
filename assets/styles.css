@@ -353,6 +353,10 @@ p:last-child{ margin-bottom:0; }
 }
 .link svg{ width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
 .link:hover{ gap:11px; color:var(--accent-dk); }
+/* La tarjeta de VERTA lleva dos enlaces: la tienda y el codigo. El margen va a
+   la derecha y no a la izquierda del segundo, para que al caer en dos lineas en
+   movil el de abajo no quede descolocado. */
+.card__body .link{ margin-right:22px; }
 
 /* ══════════ HABILIDADES ══════════ */
 .skills{ display:grid; gap:22px; }
