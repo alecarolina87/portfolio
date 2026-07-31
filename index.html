@@ -273,7 +273,9 @@
           <h3>Plataforma de agentes de WhatsApp con IA</h3>
           <p><b>El código base es del autor del curso.</b> Mi trabajo fue la puesta en marcha completa en producción: proyecto de Supabase con su esquema y migraciones (Auth, PostgreSQL, RLS), despliegue en Vercel, OpenRouter como pasarela de IA e integración de la WhatsApp Business API a través de YCloud.</p>
           <p>Verifiqué el circuito completo con una conversación real: mensaje desde el móvil, respuesta del agente, captación de datos y paso al agendamiento, con el cumplimiento de la ventana de 24h de Meta operativo. Después desconecté la integración.</p>
-          <p>Con lo aprendido montándolo estoy construyendo <b>mi propia plataforma</b>, con mi arquitectura y mi código. Fase 0 terminada y verificada: esquema multi-tenant de 9 tablas con aislamiento por Row Level Security, una capa de datos que hace imposible consultar sin indicar de qué cliente son los datos, <b>9 tests automáticos que comprueban que un cliente no puede ver los del otro</b>, autenticación y sistema de diseño propio. Todo parte de un blueprint técnico de 18 secciones con auditoría de seguridad.</p>
+          <p>Con lo aprendido montándolo estoy construyendo <b>mi propia plataforma</b>, con mi arquitectura y mi código, partiendo de un blueprint técnico de 18 secciones con auditoría de seguridad. <b>Cuatro de las diez fases terminadas y probadas con tráfico real</b>: un WhatsApp enviado desde un móvil llega, se verifica, se guarda y el agente responde.</p>
+          <p>Lo que ya funciona: aislamiento multi-tenant por Row Level Security con una capa de datos que hace imposible consultar sin decir de qué cliente son; credenciales de cada cliente cifradas en Vault, nunca en el código; webhook con firma HMAC, ventana antirreplay y deduplicación que hace imposible responder dos veces al mismo mensaje; un buffer que agrupa los mensajes sueltos —«hola», «oye», «una pregunta»— en una sola respuesta; límite de gasto mensual con el coste real de cada respuesta; y traspaso a una persona cuando el agente no sabe seguir o se lo piden. Bandeja de entrada en tiempo real con el estado de la ventana de 24 h de Meta a la vista.</p>
+          <p><b>83 tests automáticos</b> lo sostienen, incluidos los que comprueban que un cliente no puede ver los datos de otro. Todavía no está desplegada ni tiene clientes: es un proyecto en construcción, y el repositorio está abierto para que se vea cómo.</p>
           <a class="link" href="https://github.com/alecarolina87/agente-whatsapp" target="_blank" rel="noopener">
             Ver mi repositorio <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
             <span class="sr">Repositorio agente-whatsapp en GitHub, se abre en una pestaña nueva</span>
@@ -318,6 +320,9 @@
           <li>Integración de WhatsApp Business API (vía YCloud)</li>
           <li>Definición de contenido y respuestas para agentes</li>
           <li>Copywriting persuasivo</li>
+          <li>Aislamiento multi-tenant con Row Level Security en PostgreSQL</li>
+          <li>Webhooks firmados, idempotencia y control de gasto</li>
+          <li>Tests automáticos de lo que no se puede permitir fallar</li>
         </ul>
       </div>
 
@@ -328,7 +333,7 @@
           <li>Git y control de versiones</li>
           <li>GoHighLevel como CRM y plataforma de automatización</li>
           <li>Automatización de procesos con n8n</li>
-          <li>Desarrollo del motor de un agente propio</li>
+          <li>Despliegue de una plataforma multi-tenant en producción</li>
         </ul>
       </div>
     </div>
