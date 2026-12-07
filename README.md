@@ -1,7 +1,10 @@
 # Portfolio · Alejandra Ramos
 
-Landing personal de una página para presentar mi trabajo como desarrolladora web
-y postular a ofertas de empleo.
+Landing personal de una página para presentar mi trabajo como especialista en sistemas de captación y
+automatización con IA:
+webs con reservas, contenido y UGC con IA, y agentes de WhatsApp. Tiene dos
+públicos: negocios que pueden ser clientes de MasClicks IA y empresas que
+buscan este perfil.
 
 🔗 **[alejandraramos.dev](https://alejandraramos.dev/)**
 
@@ -16,16 +19,19 @@ media/proyectos/      Capturas de los proyectos y páginas de la guía
 favicon.svg
 ```
 
-Secciones: hero, sobre mí, proyectos, habilidades, proceso y contacto.
+Secciones: hero, proyectos (agrupados en webs, contenido y agentes), proyectos
+conceptuales (enlazan a las demos publicadas en agenciamasclicks.com), cómo
+trabajo, sobre mí, para empresas y contacto.
 
 ## Decisiones
 
-- **Hero editorial**: tipografía a gran tamaño sobre gris cálido, composición
-  asimétrica y un solo acento violeta. Inspirado en portfolios como el de
-  Marcel Apitty y Brittany Chiang, donde el protagonista es el tipo, no la foto.
-- **Dos interacciones en el hero**: un foco radial que sigue al cursor (solo en
-  dispositivos con ratón) y el titular que se compone letra a letra al cargar.
-  Ambas se anulan con `prefers-reduced-motion`.
+- **Hero con abanico de vídeos**: titular centrado y debajo un abanico de
+  tarjetas verticales con vídeos hechos con IA (Mola, Marta, UGC, Valdora,
+  simulación), para que el trabajo se vea en el primer segundo. Basado en el
+  componente "Hero Section with Cards" de ScrollX UI (21st.dev), reescrito en
+  HTML y CSS. Los vídeos se cargan después de la página, solo los visibles, y
+  se pausan al salir del hero; con `prefers-reduced-motion` se queda el póster.
+- **Foco radial** que sigue al cursor en el hero (solo con ratón).
 - **Sitio estático**, sin dependencias ni proceso de compilación. Se abre
   `index.html` y funciona.
 - **Mobile-first**, con dos puntos de ruptura (600 px y 900 px). El menú pasa a

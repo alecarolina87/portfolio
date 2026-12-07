@@ -1,0 +1,7 @@
+_hero-prototipos/
+_originales/
+.claude/
+*.log
+Thumbs.db
+desktop.ini
+.DS_Store

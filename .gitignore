@@ -14,3 +14,6 @@ desktop.ini
 
 # Originales sin comprimir (respaldo local, no van a la web)
 _originales/
+
+# Prototipos de hero (solo para decidir, no van a la web)
+_hero-prototipos/

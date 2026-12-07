@@ -39,25 +39,31 @@
   onScroll();
   window.addEventListener("scroll", onScroll, { passive: true });
 
-  /* ── Hero: titular letra a letra ───────────── */
+  /* ── Hero: vídeos del abanico ──────────────── */
+  // Se cargan después de la página y solo los visibles (en móvil se ocultan
+  // dos). Se pausan al salir del hero. Con movimiento reducido, solo póster.
   const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const title = document.querySelector(".title");
+  const fan = document.querySelector(".fan");
 
-  if (title && !calm) {
-    let i = 0;
-    title.querySelectorAll("[data-split]").forEach((line) => {
-      const frag = document.createDocumentFragment();
-      [...line.textContent].forEach((ch) => {
-        const s = document.createElement("span");
-        s.className = "ch";
-        s.textContent = ch;
-        s.style.setProperty("--i", i++);
-        frag.appendChild(s);
-      });
-      line.textContent = "";
-      line.appendChild(frag);
+  if (fan && !calm) {
+    const vids = () => [...fan.querySelectorAll("video")].filter((v) => v.offsetParent);
+    const play = () => vids().forEach((v) => {
+      v.preload = "auto";
+      const p = v.play();
+      if (p) p.catch(() => {});
     });
-    title.classList.add("is-split");
+    const pause = () => fan.querySelectorAll("video").forEach((v) => v.pause());
+
+    const start = () => {
+      if (window.IntersectionObserver) {
+        new IntersectionObserver(([e]) => (e.isIntersecting ? play() : pause()))
+          .observe(fan);
+      } else {
+        play();
+      }
+    };
+    if (document.readyState === "complete") start();
+    else window.addEventListener("load", start, { once: true });
   }
 
   /* ── Hero: foco que sigue al cursor ────────── */
@@ -96,6 +102,23 @@
     }, { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
 
     targets.forEach((el) => io.observe(el));
+  }
+
+  /* ── Vídeos: solo se reproducen mientras se ven ──
+     Sin movimiento reducido: en bucle y en silencio al entrar en pantalla.
+     Con movimiento reducido: no arrancan solos, se dan controles. */
+  const videos = document.querySelectorAll(".card__videos video");
+
+  if (calm || !window.IntersectionObserver) {
+    videos.forEach((v) => { v.controls = true; });
+  } else {
+    const vio = new IntersectionObserver((entries) => {
+      entries.forEach(({ target, isIntersecting }) => {
+        if (isIntersecting) target.play().catch(() => { target.controls = true; });
+        else target.pause();
+      });
+    }, { threshold: 0.35 });
+    videos.forEach((v) => vio.observe(v));
   }
 
   /* ── Formulario → WhatsApp ─────────────────── */
