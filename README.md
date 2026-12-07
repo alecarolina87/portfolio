@@ -55,4 +55,4 @@ producción.
 ## Pendiente
 
 - [ ] Añadir el perfil de LinkedIn cuando esté listo
-- [ ] Sustituir el retrato por una foto orientada al perfil de desarrolladora
+- [x] Foto grande en la sección Sobre mí
